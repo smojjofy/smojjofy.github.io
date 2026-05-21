@@ -7,5 +7,6 @@ title: IT & Applied AI
 
 Here is where I showcase my data science, Python, and Machine Learning projects from my ICT course.
 
-* **Project 1:** Predictive Analytics Model (Python)
-* **Project 2:** Hackathon Prototype AI Agent
+* **Project 1:** Object Oriented Programming in Java
+* **Project 2:** Predictive Machine Learning in Python
+* **Project 3:** Idk man im losin it
