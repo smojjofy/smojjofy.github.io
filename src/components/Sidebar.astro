@@ -1,0 +1,113 @@
+---
+import { NAV, SITE, SOCIALS } from "@/data/site";
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const isActive = (href: string) =>
+  href === "/" ? pathname === "/" : pathname.startsWith(href);
+---
+
+<aside
+  class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col justify-between border-r border-border bg-surface/40 px-7 py-9 backdrop-blur-xl lg:flex"
+  aria-label="Identity and navigation"
+>
+  <div>
+    <a href="/" class="group block" aria-label={`${SITE.name} — home`}>
+      <span
+        class="relative grid size-11 place-items-center overflow-hidden rounded-lg border border-border bg-surface-2 font-mono text-[11px] tracking-[0.14em] text-foreground transition-colors duration-300 group-hover:border-border-strong"
+      >
+        {SITE.monogram}
+        <span
+          class="pointer-events-none absolute inset-0 bg-gradient-to-br from-transparent to-accent/15"
+        >
+        </span>
+      </span>
+
+      <span class="mt-4 block text-[15px] font-medium leading-tight tracking-tight">
+        {SITE.name}
+      </span>
+      <span class="eyebrow mt-1.5 block !text-[9.5px] !tracking-[0.13em]">{SITE.role}</span>
+    </a>
+
+    <nav class="mt-10" aria-label="Primary">
+      <ul class="space-y-0.5">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "group relative flex items-baseline gap-3 rounded-md py-2 pl-3 pr-2 text-sm transition-colors duration-300",
+                  isActive(item.href)
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                ]}
+              >
+                <span
+                  class:list={[
+                    "absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 bg-accent transition-opacity duration-300",
+                    isActive(item.href) ? "opacity-100" : "opacity-0 group-hover:opacity-60",
+                  ]}
+                />
+                <span class="font-mono text-[10px] tabular-nums text-muted-foreground/60">
+                  {item.index}
+                </span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="space-y-5">
+    <hr class="hairline" />
+
+    {
+      SITE.availability && (
+        <p class="flex items-center gap-2 rounded-md border border-border bg-accent-soft/50 px-2.5 py-1.5 text-[11px] text-foreground">
+          <span class="size-1.5 rounded-full bg-accent" />
+          {SITE.availability}
+        </p>
+      )
+    }
+
+    <ul class="space-y-2.5">
+      {
+        SOCIALS.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              class="group flex items-center gap-2.5 text-xs text-muted-foreground transition-colors duration-300 hover:text-foreground"
+              rel={social.icon === "mail" ? undefined : "me noopener"}
+              target={social.icon === "mail" ? undefined : "_blank"}
+            >
+              <Icon
+                name={social.icon}
+                size={14}
+                class="shrink-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span class="truncate">{social.handle}</span>
+              {social.icon !== "mail" && (
+                <Icon
+                  name="arrowUpRight"
+                  size={11}
+                  class="ml-auto shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-60"
+                />
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center justify-between pt-1">
+      <p class="eyebrow !text-[10px]">{SITE.location}</p>
+      <ThemeToggle />
+    </div>
+  </div>
+</aside>

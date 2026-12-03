@@ -1,0 +1,143 @@
+---
+import { NAV, SITE, SOCIALS } from "@/data/site";
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? pathname === "/" : pathname.startsWith(href);
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl lg:hidden"
+>
+  <div class="flex items-center justify-between gap-3 px-5 py-3">
+    <a href="/" class="flex min-w-0 items-center gap-2.5" aria-label={`${SITE.name} — home`}>
+      <span
+        class="grid size-8 shrink-0 place-items-center rounded-md border border-border bg-surface-2 font-mono text-[10px] tracking-[0.12em]"
+      >
+        {SITE.monogram}
+      </span>
+      <span class="min-w-0 truncate text-sm font-medium">{SITE.name}</span>
+    </a>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <ThemeToggle />
+      <button
+        type="button"
+        id="menu-open"
+        class="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors duration-300 hover:border-border-strong hover:text-foreground"
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+        aria-label="Open navigation"
+      >
+        <Icon name="menu" size={16} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer is inert until opened: `hidden` keeps it out of the tab order. -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-50 hidden lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation"
+>
+  <div id="menu-scrim" class="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+
+  <div
+    id="menu-panel"
+    class="absolute inset-x-0 top-0 origin-top border-b border-border bg-surface px-6 pb-8 pt-4 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+  >
+    <div class="flex items-center justify-between">
+      <p class="eyebrow">Menu</p>
+      <button
+        type="button"
+        id="menu-close"
+        class="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground"
+        aria-label="Close navigation"
+      >
+        <Icon name="close" size={16} />
+      </button>
+    </div>
+
+    <nav class="mt-6" aria-label="Primary">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li class="border-b border-border/70 last:border-0">
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "flex items-baseline gap-3 py-3.5 text-base",
+                  isActive(item.href) ? "text-foreground" : "text-muted-foreground",
+                ]}
+              >
+                <span class="font-mono text-[10px] tabular-nums text-muted-foreground/60">
+                  {item.index}
+                </span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+      {
+        SOCIALS.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              class="inline-flex items-center gap-2 text-xs text-muted-foreground"
+              rel={social.icon === "mail" ? undefined : "me noopener"}
+              target={social.icon === "mail" ? undefined : "_blank"}
+            >
+              <Icon name={social.icon} size={13} />
+              {social.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<script>
+  const drawer = document.getElementById("mobile-drawer");
+  const panel = document.getElementById("menu-panel");
+  const openBtn = document.getElementById("menu-open");
+  const closeBtn = document.getElementById("menu-close");
+  const scrim = document.getElementById("menu-scrim");
+
+  const setOpen = (open: boolean) => {
+    if (!drawer) return;
+    drawer.classList.toggle("hidden", !open);
+    openBtn?.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      panel?.classList.remove("-translate-y-3");
+      closeBtn?.focus();
+    } else {
+      panel?.classList.add("-translate-y-3");
+      openBtn?.focus();
+    }
+  };
+
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  scrim?.addEventListener("click", () => setOpen(false));
+  drawer?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setOpen(false)),
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer && !drawer.classList.contains("hidden")) {
+      setOpen(false);
+    }
+  });
+</script>

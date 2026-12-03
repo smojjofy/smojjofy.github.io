@@ -1,0 +1,65 @@
+---
+import { SITE } from "@/data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path only, e.g. "/about". Resolved against the canonical origin. */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, path = Astro.url.pathname, noindex = false } = Astro.props;
+
+const canonical = new URL(path, SITE.url).href;
+const ogTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph. No og:image yet: a social card should not ship until there is
+     a real asset behind it. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={`${SITE.name} — Portfolio`} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="en_SG" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={description} />
+
+<!-- Theme colour follows the active scheme. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!--
+  Resolve the theme before first paint. Without this the page flashes the light
+  palette for one frame when a dark-mode visitor arrives.
+  Also flags that JS is available, which arms the scroll-reveal styles.
+-->
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    try {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.classList.toggle("dark", stored ? stored === "dark" : prefersDark);
+    } catch {
+      /* storage blocked — fall through to the light palette */
+    }
+    root.classList.add("js");
+  })();
+</script>
