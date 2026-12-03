@@ -1,0 +1,44 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectIndex from "@/components/ProjectIndex.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import { DISCIPLINES, PROJECTS } from "@/data/content";
+import { SITE } from "@/data/site";
+
+const scope = ["computing", "robotics"] as const;
+
+const projects = PROJECTS.filter((project) =>
+  project.disciplines.some((id) => (scope as readonly string[]).includes(id)),
+);
+
+const areas = DISCIPLINES.filter((discipline) =>
+  (scope as readonly string[]).includes(discipline.id),
+);
+---
+
+<BaseLayout
+  title={`Computing — ${SITE.name}`}
+  description="Software engineering, computer vision, applied AI and autonomous systems."
+  path="/computing"
+>
+  <SectionHeader
+    index="01"
+    as="h1"
+    title="Computing"
+    lede="Software, computer vision and the engineering that has to survive contact with hardware."
+  />
+
+  <ul class="mb-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-border py-3" data-reveal>
+    {
+      areas.flatMap((area) =>
+        area.scope.map((entry) => (
+          <li class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            {entry}
+          </li>
+        )),
+      )
+    }
+  </ul>
+
+  <ProjectIndex projects={projects} only={[...scope]} startAt={1} />
+</BaseLayout>

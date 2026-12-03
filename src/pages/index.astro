@@ -1,0 +1,174 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Chip from "@/components/Chip.astro";
+import DisciplineGrid from "@/components/DisciplineGrid.astro";
+import Icon from "@/components/Icon.astro";
+import PracticeGrid from "@/components/PracticeGrid.astro";
+import ProjectIndex from "@/components/ProjectIndex.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import { PROJECTS } from "@/data/content";
+import { SITE, SOCIALS } from "@/data/site";
+
+const featured = PROJECTS.slice(0, 5);
+const year = new Date().getFullYear();
+const email = SOCIALS.find((s) => s.icon === "mail");
+
+// A compact data sheet instead of a portrait: honest about what is established,
+// and it fills the right column without a placeholder image.
+const facts = [
+  { label: "Now", value: "Applied AI undergraduate, Singapore Institute of Technology" },
+  { label: "Focus", value: "Computer vision · Real-time graphics · Autonomous systems" },
+  { label: "Based", value: `${SITE.location} · ${SITE.timezone}` },
+];
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} path="/">
+  <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+  <section class="grid gap-10 pb-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-14 lg:pb-24">
+    <div>
+      <p class="eyebrow flex items-center gap-2" data-reveal>
+        <span class="size-1.5 rounded-full bg-accent"></span>
+        Portfolio — {year}
+      </p>
+
+      <h1 class="mt-5 text-display font-medium" data-reveal style="--reveal-delay:60ms">
+        {SITE.name}<span class="text-accent">.</span>
+      </h1>
+
+      <p
+        class="mt-6 max-w-xl text-lead text-muted-foreground"
+        data-reveal
+        style="--reveal-delay:120ms"
+      >
+        {SITE.tagline}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay:180ms">
+        <a
+          href="/projects"
+          class="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity duration-300 hover:opacity-90"
+        >
+          View the work
+          <Icon
+            name="arrowRight"
+            size={15}
+            class="transition-transform duration-300 group-hover:translate-x-0.5"
+          />
+        </a>
+
+        <a
+          href="/about"
+          class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-muted-foreground transition-colors duration-300 hover:border-border-strong hover:text-foreground"
+        >
+          About me
+        </a>
+      </div>
+    </div>
+
+    <!-- Data sheet -->
+    <aside class="surface p-1" data-reveal style="--reveal-delay:220ms">
+      <dl>
+        {
+          facts.map((fact) => (
+            <div class="flex gap-4 border-b border-border/70 px-4 py-3.5 last:border-0">
+              <dt class="eyebrow w-14 shrink-0 !text-[10px] leading-5">{fact.label}</dt>
+              <dd class="text-[13px] leading-5 text-muted-foreground">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="flex items-center justify-between border-t border-border/70 px-4 py-2.5">
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+          Disciplines
+        </span>
+        <span class="flex gap-2 font-mono text-[11px] text-accent" aria-hidden="true">
+          <span>◧</span>
+          <span>◈</span>
+          <span>◇</span>
+          <span>⬡</span>
+        </span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ── Selected work ────────────────────────────────────────────────────── -->
+  <section id="work" class="scroll-mt-24 pb-16 lg:pb-24">
+    <SectionHeader
+      index="01"
+      title="Selected work"
+      lede="An index of productions, projects and competitions. Case studies are being written up one at a time."
+    />
+
+    <ProjectIndex projects={featured} filterable={false} />
+
+    <div class="mt-6 flex items-center justify-between gap-4">
+      <a
+        href="/projects"
+        class="group inline-flex items-center gap-1.5 text-sm text-foreground"
+      >
+        <span class="link">All {PROJECTS.length} entries</span>
+        <Icon
+          name="arrowRight"
+          size={14}
+          class="transition-transform duration-300 group-hover:translate-x-0.5"
+        />
+      </a>
+
+      <Chip>Index</Chip>
+    </div>
+  </section>
+
+  <!-- ── Practice ─────────────────────────────────────────────────────────── -->
+  <section id="practice" class="scroll-mt-24 pb-16 lg:pb-24">
+    <SectionHeader
+      index="02"
+      title="Four kinds of work"
+      lede="The same project usually belongs to more than one of these. They are lenses, not job titles."
+    />
+
+    <DisciplineGrid />
+
+    <hr class="hairline my-12" />
+
+    <h3 class="eyebrow mb-5">Practice</h3>
+    <PracticeGrid />
+  </section>
+
+  <!-- ── Contact ──────────────────────────────────────────────────────────── -->
+  <section id="contact" class="scroll-mt-24 pb-20">
+    <hr class="hairline mb-12" />
+
+    <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end" data-reveal>
+      <div>
+        <p class="eyebrow">03 — Contact</p>
+        <h2 class="mt-4 text-h1 font-medium">
+          Say hello<span class="text-accent">.</span>
+        </h2>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+          Notes on the work, an introduction, or a question about how something was
+          made — all welcome.
+        </p>
+      </div>
+
+      {
+        email && (
+          <a
+            href={email.href}
+            class="group surface lift flex items-center justify-between gap-4 px-5 py-4"
+          >
+            <span class="min-w-0">
+              <span class="eyebrow block !text-[10px]">Email</span>
+              <span class="mt-0.5 block truncate text-sm">{email.handle}</span>
+            </span>
+            <Icon
+              name="arrowUpRight"
+              size={16}
+              class="shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+            />
+          </a>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** Section number, e.g. "01". Rendered in mono as a rail marker. */
+  index: string;
+  title: string;
+  /** Optional standfirst under the title. */
+  lede?: string;
+  as?: "h1" | "h2";
+}
+
+const { index, title, lede, as: Heading = "h2" } = Astro.props;
+---
+
+<header class="mb-8" data-reveal>
+  <div class="flex items-center gap-3">
+    <span class="eyebrow">{index}</span>
+    <span class="h-px flex-1 bg-border"></span>
+  </div>
+
+  <Heading class="mt-4 max-w-3xl text-h1 font-medium">{title}</Heading>
+
+  {
+    lede && (
+      <p class="mt-3 max-w-2xl text-lead text-muted-foreground">{lede}</p>
+    )
+  }
+</header>

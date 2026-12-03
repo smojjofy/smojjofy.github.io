@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { SITE } from "@/data/site";
+---
+
+<BaseLayout title={`Not found — ${SITE.name}`} path="/404" noindex>
+  <section class="flex min-h-[60vh] flex-col justify-center py-16">
+    <p class="eyebrow" data-reveal>Error 404</p>
+
+    <h1 class="mt-5 text-display font-medium" data-reveal style="--reveal-delay:60ms">
+      Off the
+      <br />
+      storyboard<span class="text-accent">.</span>
+    </h1>
+
+    <p class="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground" data-reveal>
+      That page does not exist — or it did, and has since been cut. Nothing was lost
+      that you cannot find from the index.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+      <a
+        href="/"
+        class="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity duration-300 hover:opacity-90"
+      >
+        Back home
+        <Icon
+          name="arrowRight"
+          size={15}
+          class="transition-transform duration-300 group-hover:translate-x-0.5"
+        />
+      </a>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-muted-foreground transition-colors duration-300 hover:border-border-strong hover:text-foreground"
+      >
+        Project index
+      </a>
+    </div>
+  </section>
+</BaseLayout>

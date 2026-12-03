@@ -1,0 +1,36 @@
+---
+import { TIMELINE } from "@/data/content";
+
+const entries = TIMELINE;
+---
+
+<ol class="relative">
+  {
+    entries.map((entry, i) => (
+      <li
+        class="group relative grid gap-x-6 gap-y-1 border-b border-border/70 py-5 last:border-0 sm:grid-cols-[9rem_1fr]"
+        data-reveal
+        style={`--reveal-delay:${i * 60}ms`}
+      >
+        <div class="flex items-center gap-2 sm:block">
+          <span class="eyebrow !text-[10px] tabular-nums">{entry.period}</span>
+        </div>
+
+        <div class="relative pl-4 sm:pl-5">
+          <span
+            class="absolute left-0 top-[0.45rem] size-1.5 rounded-full bg-border-strong transition-colors duration-300 group-hover:bg-accent"
+            aria-hidden="true"
+          />
+
+          <h3 class="text-[15px] font-medium leading-snug">{entry.role}</h3>
+          <p class="mt-0.5 text-sm text-muted-foreground">{entry.org}</p>
+          {entry.detail && (
+            <p class="mt-2 max-w-xl text-[13px] leading-relaxed text-muted-foreground">
+              {entry.detail}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectIndex from "@/components/ProjectIndex.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import { PROJECTS } from "@/data/content";
+import { SITE } from "@/data/site";
+---
+
+<BaseLayout
+  title={`Projects — ${SITE.name}`}
+  description="Index of productions, software projects, research and competitions."
+  path="/projects"
+>
+  <SectionHeader
+    index="01"
+    as="h1"
+    title="Projects"
+    lede="One canonical list, tagged by discipline. Nothing here is duplicated across sections."
+  />
+
+  <ProjectIndex projects={PROJECTS} />
+
+  <p class="mt-10 max-w-xl text-xs leading-relaxed text-muted-foreground" data-reveal>
+    Freshly written case studies will replace the index entries one at a time. Until
+    then an entry shows only what can be stated without guessing.
+  </p>
+</BaseLayout>

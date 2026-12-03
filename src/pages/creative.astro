@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectIndex from "@/components/ProjectIndex.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import { DISCIPLINES, PROJECTS } from "@/data/content";
+import { SITE } from "@/data/site";
+
+const scope = ["creative-production", "creative-technology"] as const;
+
+// Same canonical entries as /projects — this page is a filtered lens, not a
+// second copy of the descriptions.
+const projects = PROJECTS.filter((project) =>
+  project.disciplines.some((id) => (scope as readonly string[]).includes(id)),
+);
+
+const areas = DISCIPLINES.filter((discipline) =>
+  (scope as readonly string[]).includes(discipline.id),
+);
+---
+
+<BaseLayout
+  title={`Creative — ${SITE.name}`}
+  description="Design, motion, virtual production and immersive work."
+  path="/creative"
+>
+  <SectionHeader
+    index="01"
+    as="h1"
+    title="Creative"
+    lede="Production craft and the technology that carries it — film, motion, virtual production, immersive shows."
+  />
+
+  <!-- Scope strip -->
+  <ul class="mb-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-border py-3" data-reveal>
+    {
+      areas.flatMap((area) =>
+        area.scope.map((entry) => (
+          <li class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            {entry}
+          </li>
+        )),
+      )
+    }
+  </ul>
+
+  <ProjectIndex projects={projects} only={[...scope]} startAt={1} />
+</BaseLayout>

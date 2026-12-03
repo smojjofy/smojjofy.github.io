@@ -1,0 +1,22 @@
+---
+import { PRACTICE } from "@/data/content";
+
+const groups = PRACTICE;
+---
+
+<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    groups.map((group, i) => (
+      <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+        <h3 class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+          {group.title}
+        </h3>
+        <ul class="mt-3 space-y-1.5">
+          {group.items.map((item) => (
+            <li class="text-[13px] leading-relaxed text-muted-foreground">{item}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

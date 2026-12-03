@@ -1,0 +1,168 @@
+---
+import Chip from "./Chip.astro";
+import { DISCIPLINES, PENDING, type Project } from "@/data/content";
+
+interface Props {
+  projects: Project[];
+  /** Show the discipline filter bar. */
+  filterable?: boolean;
+  /** Restrict the filter bar to these disciplines. */
+  only?: string[];
+  /** Prefix for the row numbering; keeps numbers stable across filtered views. */
+  startAt?: number;
+}
+
+const { projects, filterable = true, only, startAt = 1 } = Astro.props;
+
+const filters = only
+  ? DISCIPLINES.filter((d) => only.includes(d.id))
+  : DISCIPLINES;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+{
+  filterable && filters.length > 1 && (
+    <div class="mb-6 flex flex-wrap items-center gap-2" data-reveal>
+      <div
+        class="flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Filter projects by discipline"
+        id="project-filters"
+      >
+        <button
+          type="button"
+          class="filter-btn rounded-full border border-border px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-300 data-[active=true]:border-accent/50 data-[active=true]:bg-accent-soft/60 data-[active=true]:text-foreground"
+          data-discipline="all"
+          data-active="true"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        {filters.map((discipline) => (
+          <button
+            type="button"
+            class="filter-btn rounded-full border border-border px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-300 data-[active=true]:border-accent/50 data-[active=true]:bg-accent-soft/60 data-[active=true]:text-foreground"
+            data-discipline={discipline.id}
+            data-active="false"
+            aria-pressed="false"
+          >
+            {discipline.label}
+          </button>
+        ))}
+      </div>
+
+      <p class="ml-auto whitespace-nowrap font-mono text-[10px] tabular-nums text-muted-foreground/70">
+        <span id="project-count">{projects.length}</span> entries
+      </p>
+    </div>
+  )
+}
+
+<ol class="border-t border-border" id="project-list">
+  {
+    projects.map((project, i) => {
+      const isPublished = project.status === "published";
+      const body = (
+        <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr_auto]">
+          <span class="font-mono text-[11px] tabular-nums text-muted-foreground/50">
+            {pad(startAt + i)}
+          </span>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h3 class="text-[15px] font-medium leading-snug">{project.title}</h3>
+              {!isPublished && <Chip>Preparing</Chip>}
+            </div>
+
+            <p class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+              <span>{project.context}</span>
+              {project.attribution && (
+                <>
+                  <span class="text-border-strong" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{project.attribution}</span>
+                </>
+              )}
+              {project.year && (
+                <span class="sm:hidden">
+                  <span class="text-border-strong" aria-hidden="true">
+                    ·
+                  </span>{" "}
+                  {project.year}
+                </span>
+              )}
+            </p>
+
+            {project.summary && (
+              <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {project.summary}
+              </p>
+            )}
+          </div>
+
+          <span class="eyebrow hidden !text-[10px] tabular-nums sm:col-start-3 sm:block sm:justify-self-end">
+            {project.year ?? "—"}
+          </span>
+        </div>
+      );
+
+      return (
+        <li
+          class="project-item border-b border-border/70"
+          data-disciplines={project.disciplines.join(" ")}
+          data-reveal
+          style={`--reveal-delay:${Math.min(i, 8) * 45}ms`}
+        >
+          {isPublished ? (
+            <a
+              href={`/projects/${project.slug}`}
+              class="block rounded-md px-1 py-4 transition-colors duration-300 hover:bg-surface-2/60"
+            >
+              {body}
+            </a>
+          ) : (
+            <div class="px-1 py-4">{body}</div>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>
+
+<p class="mt-6 max-w-xl text-xs leading-relaxed text-muted-foreground" data-reveal>
+  {PENDING.projectHint}
+</p>
+
+{
+  filterable && (
+    <script>
+      const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+      const items = document.querySelectorAll<HTMLElement>(".project-item");
+      const count = document.getElementById("project-count");
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset.discipline ?? "all";
+          let visible = 0;
+
+          buttons.forEach((other) => {
+            const isActive = other === button;
+            other.dataset.active = String(isActive);
+            other.setAttribute("aria-pressed", String(isActive));
+          });
+
+          items.forEach((item) => {
+            const matches =
+              target === "all" || (item.dataset.disciplines ?? "").includes(target);
+            item.hidden = !matches;
+            if (matches) visible += 1;
+          });
+
+          if (count) count.textContent = String(visible);
+        });
+      });
+    </script>
+  )
+}

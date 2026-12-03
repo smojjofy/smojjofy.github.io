@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PracticeGrid from "@/components/PracticeGrid.astro";
+import RecognitionList from "@/components/RecognitionList.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import Timeline from "@/components/Timeline.astro";
+import { PENDING } from "@/data/content";
+import { SITE } from "@/data/site";
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description="Background, education and working history."
+  path="/about"
+>
+  <SectionHeader
+    index="01"
+    as="h1"
+    title="About"
+    lede="A creative production background, a move into computing, and a lot of work that sits between the two."
+  />
+
+  <!--
+    PROVISIONAL COPY. This is a factual summary of the owner-reported record,
+    kept deliberately short. Replace with first-person writing once approved.
+  -->
+  <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-muted-foreground" data-reveal>
+    <p>
+      I started in design and moving image — branding, motion graphics, compositing,
+      film and broadcast — and spent five years working across those disciplines in
+      school and in industry.
+    </p>
+    <p>
+      The work that stuck was always the technical end of production: virtual
+      production, motion capture, real-time graphics, the pipelines that have to
+      actually hold up on the night. Following that interest led to software, then to
+      computer vision, and now to an Applied Artificial Intelligence degree.
+    </p>
+    <p>
+      The through-line is systems: a shot pipeline, a renderer, a sensor stack and a
+      deployment all have the same shape once you look at them closely.
+    </p>
+  </div>
+
+  <hr class="hairline my-14" />
+
+  <!-- ── History ──────────────────────────────────────────────────────────── -->
+  <section class="pb-16">
+    <h2 class="eyebrow mb-6">History</h2>
+    <Timeline />
+  </section>
+
+  <hr class="hairline mb-14" />
+
+  <!-- ── Practice ─────────────────────────────────────────────────────────── -->
+  <section class="pb-16">
+    <h2 class="eyebrow mb-2">Practice</h2>
+    <p class="mb-6 max-w-xl text-xs leading-relaxed text-muted-foreground">
+      {PENDING.skills}
+    </p>
+    <PracticeGrid />
+  </section>
+
+  <hr class="hairline mb-14" />
+
+  <!-- ── Recognition ──────────────────────────────────────────────────────── -->
+  <section class="pb-20">
+    <h2 class="eyebrow mb-2">Recognition</h2>
+    <p class="mb-6 max-w-xl text-xs leading-relaxed text-muted-foreground">
+      Listed only where the award can be attributed correctly — several are team or
+      client awards rather than individual ones.
+    </p>
+    <RecognitionList />
+  </section>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import Chip from "./Chip.astro";
+import { PENDING, RECOGNITION, SHOW_UNVERIFIED_RECOGNITION } from "@/data/content";
+
+/**
+ * Nothing is listed until it is verified against the official results — the
+ * data file holds the candidates, this component decides what may ship.
+ */
+const entries = SHOW_UNVERIFIED_RECOGNITION
+  ? RECOGNITION
+  : RECOGNITION.filter((entry) => entry.verified);
+---
+
+{
+  entries.length > 0 ? (
+    <ul class="grid gap-px overflow-hidden rounded-lg border border-border bg-border/70 sm:grid-cols-2">
+      {entries.map((entry) => (
+        <li class="bg-surface p-5" data-reveal>
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="eyebrow !text-[10px] tabular-nums">{entry.year}</span>
+            <Chip>Team</Chip>
+          </div>
+          <h3 class="mt-2 text-sm font-medium leading-snug">{entry.title}</h3>
+          <p class="mt-1 text-[13px] leading-relaxed text-muted-foreground">{entry.body}</p>
+          <p class="mt-2.5 text-[11px] leading-relaxed text-muted-foreground/80">
+            {entry.attribution}
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div
+      class="flex items-start gap-3 rounded-lg border border-dashed border-border bg-surface-2/40 px-5 py-4"
+      data-reveal
+    >
+      <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+      <p class="max-w-xl text-[13px] leading-relaxed text-muted-foreground">
+        {PENDING.recognition}
+      </p>
+    </div>
+  )
+}
