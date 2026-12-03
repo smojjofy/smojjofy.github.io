@@ -1,9 +1,0 @@
-title: JaisonT Yann Hann Portfolio on GitHub Pages
-description: Bridging Creative Media and Applied AI cos i got nothing else to show for it
-theme: jekyll-theme-architect 
-
-plugins:
-  - jekyll-optional-navigation
-
-exclude:
-- README.md
